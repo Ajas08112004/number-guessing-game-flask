@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number Guessing Game</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="card">
+
+    <h1>Number Guessing Game</h1>
+    <p>Guess a number between 1 and 100</p>
+
+    <form method="POST">
+        <input
+            type="number"
+            name="number"
+            {% if game_over %} disabled {% endif %}
+            required
+        >
+        <button class="submit" type="submit" {% if game_over %} disabled {% endif %}>
+            Submit
+        </button>
+    </form>
+
+    {% if number %}
+        <p>You guessed: {{ number }}</p>
+    {% endif %}
+
+    {% if message %}
+        <p class="message">{{ message }}</p>
+        <p>Attempts: {{ attempts }}</p>
+    {% endif %}
+
+    <form action="/restart" method="POST">
+        <button class="restart" type="submit">Restart Game 🔄</button>
+    </form>
+
+</div>
+
+</body>
+</html>
